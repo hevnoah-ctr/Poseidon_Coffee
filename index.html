@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poseidon Coffee Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0c2d48 0%, #2e8bc0 50%, #a7d7f9 100%);
+            color: #333;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(45deg, #1b2631, #0c2d48);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Dancing Script', cursive;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><path d="M0,10 Q25,0 50,10 T100,10 V20 H0 Z" fill="rgba(255,255,255,0.2)"/></svg>') repeat-x;
+            animation: waveCycle 10s linear infinite;
+        }
+        @keyframes waveCycle {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100px); }
+        }
+        header h1 {
+            font-size: 3.5em;
+            margin: 0;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+        header p {
+            font-size: 1.4em;
+            margin: 20px 0 0;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+        nav {
+            background: rgba(46, 139, 192, 0.95);
+            padding: 15px;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            border-bottom: 3px solid #f4d03f;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            overflow: hidden;
+        }
+        nav a {
+            color: white;
+            margin: 0 20px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.4s;
+            position: relative;
+            display: inline-block;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -5px;
+            left: 50%;
+            background: #f4d03f;
+            transition: all 0.4s;
+        }
+        nav a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+        nav a:hover {
+            color: #f4d03f;
+            transform: scale(1.1);
+        }
+        section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        .home {
+            background: url('https://via.placeholder.com/1200x400/2e8bc0/ffffff?text=Ocean+Adventure+Awaits') no-repeat center;
+            background-size: cover;
+            color: white;
+            text-align: center;
+            border-radius: 25px;
+            margin: 20px 0;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+            position: relative;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .home::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            border-radius: 25px;
+        }
+        .home h2, .home p {
+            position: relative;
+            z-index: 1;
+        }
+        .home h2 {
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            font-family: 'Dancing Script', cursive;
+        }
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .menu-item {
+            background: linear-gradient(145deg, #ffffff, #f8f9fa);
+            border: 3px solid #2e8bc0;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: all 0.5s;
+            position: relative;
+            overflow: hidden;
+            height: auto;
+        }
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+        }
+        .menu-item:hover::before {
+            animation: shine 1s;
+        }
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .menu-item h3 {
+            color: #1b2631;
+            font-size: 1.6em;
+            font-family: 'Dancing Script', cursive;
+            margin-bottom: 10px;
+        }
+        .menu-item p {
+            font-size: 1.1em;
+            color: #34495e;
+        }
+        .menu-item .details-btn {
+            display: none;
+            margin-top: 10px;
+            background: #f4d03f;
+            color: #1b2631;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .menu-item:hover .details-btn {
+            display: block;
+        }
+        .contact {
+            background: linear-gradient(135deg, #ecf0f1, #bdc3c7);
+            border-radius: 25px;
+            margin: 20px 0;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .contact h2 {
+            text-align: center;
+            color: #1b2631;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.3em;
+        }
+        .contact p {
+            text-align: center;
+            font-size: 1.1em;
+            margin: 15px 0;
+        }
+        form {
+            max-width: 600px;
+            margin: 20px auto;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: 2px solid #2e8bc0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s;
+            background: rgba(255,255,255,0.9);
+        }
+        input:focus, textarea:focus {
+            border-color: #f4d03f;
+            outline: none;
+            box-shadow: 0 0 8px rgba(244, 208, 63, 0.5);
+        }
+        button {
+            background: linear-gradient(45deg, #1b2631, #2e8bc0);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        button:hover::before {
+            left: 100%;
+        }
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+        }
+        .ads {
+            background: linear-gradient(135deg, #f4d03f, #e67e22);
+            text-align: center;
+            border-radius: 25px;
+            margin: 20px 0;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .ads::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="50" r="30" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="50" r="20" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            opacity: 0.3;
+            border-radius: 25px;
+        }
+        .promo-slider {
+            position: relative;
+            overflow: hidden;
+            height: 300px;
+        }
+        .promo-slide {
+            display: none;
+            padding: 30px;
+            color: #1b2631;
+            font-weight: bold;
+            position: relative;
+            z-index: 1;
+        }
+        .promo-slide.active {
+            display: block;
+        }
+        .promo-slide h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2em;
+        }
+        .like-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        footer {
+            background: linear-gradient(45deg, #1b2631, #0c2d48);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            position: relative;
+            font-family: 'Dancing Script', cursive;
+            overflow: hidden;
+        }
+        footer::after {
+            content: '⭐';
+            font-size: 2em;
+            position: absolute;
+            bottom: 10px;
+            left: 20px;
+            animation: sparkle 2s infinite;
+        }
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.2); }
+        }
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        .close {
+            float: right;
+            cursor: pointer;
+            font-size: 1.5em;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2em; }
+            header p { font-size: 1.1em; }
+            nav a { margin: 0 10px; font-size: 0.9em; }
+            .menu { grid-template-columns: 1fr; }
+            .menu-item { padding: 20px; }
+            .promo-slide { padding: 20px; }
+            section { padding: 40px 10px; }
+        }
+        /* Fade-in */
+        section {
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-anchor"></i> Poseidon Coffee Shop</h1>
+        <p>Embark on a Flavor Odyssey Beneath the Waves!</p>
+    </header>
+    <nav>
+        <a href="#home"><i class="fas fa-home"></i> Home</a>
+        <a href="#menu"><i class="fas fa-coffee"></i> Menu</a>
+        <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+        <a href="#ads"><i class="fas fa-bullhorn"></i> Ads</a>
+    </nav>
+    
+    <section id="home" class="home">
+        <div>
+            <h2>About Us</h2>
+            <p>At Poseidon Coffee Shop, we harness the power of the ocean to bring you the freshest, most invigorating coffee. Inspired by the Greek god of the sea, our blends are as deep and refreshing as the Mediterranean waves. Come for the coffee, stay for the adventure! <i class="fas fa-wave-square"></i></p>
+        </div>
+    </section>
+    
+    <section id="menu">
+        <h2>Our Menu</h2>
+        <div class="menu">
+            <div class="menu-item">
+                <h3><i class="fas fa-wind"></i> Sea Breeze Latte</h3>
+                <p>A smooth latte with hints of sea salt and vanilla. ₱150</p>
+                <button class="details-btn">View Details</button>
+            </div>
+            <div class="menu-item">
+                <h3><i class="fas fa-bolt"></i> Wave Rider Espresso</h3>
+                <p>Strong espresso shot to ride the morning waves. ₱100</p>
+                <button class="details-btn">View Details</button>
+            </div>
+            <div class="menu-item">
+                <h3><i class="fas fa-water"></i> Poseidon's Brew</h3>
+                <p>Our signature cold brew with oceanic notes. ₱180</p>
+                <button class="details-btn">View Details</button>
+            </div>
+            <div class="menu-item">
+                <h3><i class="fas fa-fish"></i> Mermaid Mocha</h3>
+                <p>Rich chocolate mocha with caramel swirls. ₱170</p>
+                <button class="details-btn">View Details</button>
+            </div>
+            <div class="menu-item">
+                <h3><i class="fas fa-leaf"></i> Triton Tea</h3>
+                <p>Herbal tea blend with citrus and mint. ₱120</p>
+                <button class="details-btn">View Details</button>
+            </div>
+            <div class="menu-item">
+                <h3><i class="fas fa-utensils"></i> Oceanic Smoothie</h3>
+                <p>Fruit smoothie with tropical flavors. ₱160</p>
+                <button class="details-btn">View Details</button>
+            </div>
+        </div>
+    </section>
+    
+    <section id="contact" class="contact">
+        <h2>Contact Us</h2>
+        <p><i class="fas fa-map-marker-alt"></i> Address: Cabancalan, Mandaue City</p>
+        <p><i class="fas fa-phone"></i> Phone: 0961 577 4631</p>
+        <p><i class="fas fa-envelope"></i> Email: PoseidonInc@gmail.com</p>
+        <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+        </form>
+    </section>
+    
+    <section id="ads" class="ads">
+        <h2>Special Promotions</h2>
+        <div class="promo-slider">
+            <div class="promo-slide active">
+                <h3><i class="fas fa-gift"></i> Buy One, Get One Free!</h3>
+                <p>On all lattes this weekend. Mention this ad!</p>
+                <button class="like
